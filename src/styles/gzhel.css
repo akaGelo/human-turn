@@ -49,3 +49,8 @@ svg[data-d2-version] {
 	display: block;
 	margin-inline: auto;
 }
+
+/* Карта проблем на главной — единственная схема во всю ширину колонки. */
+.problem-map svg[data-d2-version] {
+	max-width: 100%;
+}

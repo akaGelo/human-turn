@@ -2,15 +2,134 @@
 title: HumanTurn
 description: 'Разбираемся, что остаётся человеку, когда код пишут модели: практики, инструменты и инфраструктура AI-native команд.'
 template: splash
-head:
-  - tag: style
-    content: '.content-panel:has(#_top){display:none}.content-panel{padding-top:0}'
 ---
 
-import BannerArt from '~/components/blocks/BannerArt.astro';
-import heroGzhel from '~/assets/hero-banner.webp';
+## Карта проблем
 
-<BannerArt src={heroGzhel} alt="Гжельская иллюстрация: человек оркеструет агентов" />
+Вход в материалы через боль, а не через оглавление: найди свою проблему — узлы ведут на статьи-решения.
+
+<div class="problem-map">
+
+```d2
+direction: right
+
+harness: Какой агент взять и как его готовить? {
+  direction: down
+  cc: Claude Code {
+    link: /agents/claude-code/
+    style.stroke-dash: 4
+  }
+  pi: Pi Coding Agent {
+    link: /agents/pi/
+    style.stroke-dash: 4
+  }
+  cmp: Сравнение агентов {
+    style.opacity: 0.4
+  }
+}
+
+env: Как дать агенту доступ к окружению? {
+  direction: down
+  mcp: "MCP: что это и зачем" {
+    link: /mcp/
+  }
+  beyond: "MCP: не только тулы" {
+    link: /mcp/beyond-tools/
+    style.stroke-dash: 4
+  }
+  cli: CLI-агенты и скиллы {
+    link: /skills/cli-agents/
+    style.stroke-dash: 4
+  }
+  pi_mcp: "MCP в Pi: туториал" {
+    link: /agents/pi/mcp-setup/
+    style.stroke-dash: 4
+  }
+  secrets: Хранение секретов {
+    style.opacity: 0.4
+  }
+
+  mcp -- cli: альтернатива
+  mcp -> secrets: порождает {
+    style: { stroke: "#e57373"; stroke-dash: 4 }
+  }
+}
+
+ctx: Контекст загрязняется и кончается {
+  direction: down
+  fork: Форк-субагенты {
+    style.opacity: 0.4
+  }
+  sub: Субагенты и оркестрация {
+    style.opacity: 0.4
+  }
+  wf: Воркфлоу {
+    style.opacity: 0.4
+  }
+}
+
+infra: Как организовать инференс для команды? {
+  direction: down
+  litellm: LiteLLM {
+    link: /infra/litellm/
+    style.stroke-dash: 4
+  }
+  providers: Провайдеры и модели {
+    link: /infra/providers/
+  }
+  local: Локальные модели {
+    style.opacity: 0.4
+  }
+}
+
+human: Где ход человека — контроль и ревью {
+  direction: down
+  plannotator: Ревью агента в браузере {
+    link: /agents/advanced/plannotator/
+    style.stroke-dash: 4
+  }
+  gitlab: AI-ревью в GitLab {
+    style.opacity: 0.4
+  }
+  planmode: Plan mode {
+    style.opacity: 0.4
+  }
+}
+
+team: Как масштабировать на команду? {
+  direction: down
+  proc: Практика внедрения {
+    link: /processes/
+    style.stroke-dash: 4
+  }
+  spec: Spec-driven development {
+    style.opacity: 0.4
+  }
+  evals: Evals для LLM-фич {
+    style.opacity: 0.4
+  }
+}
+
+harness -> env: доступ к системам {
+  style: { stroke: "#e57373"; stroke-dash: 4 }
+}
+harness -> ctx: контекст {
+  style: { stroke: "#e57373"; stroke-dash: 4 }
+}
+harness -> infra: инференс {
+  style: { stroke: "#e57373"; stroke-dash: 4 }
+}
+harness -> human: контроль {
+  style: { stroke: "#e57373"; stroke-dash: 4 }
+}
+human -> team: на команду {
+  style: { stroke: "#e57373"; stroke-dash: 4 }
+}
+```
+
+</div>
+
+Сплошная рамка — статья опубликована, пунктирная — черновик, полупрозрачный узел — запланировано (лежит в инбоксе). Красный пунктир — «решение порождает новую проблему», линия без стрелок — альтернативные решения.
 
 ## Содержание
 
